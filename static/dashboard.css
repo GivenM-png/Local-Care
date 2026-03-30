@@ -1,0 +1,518 @@
+/* Global Styles & Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f4f4f4 0%, #e8e8e8 100%);
+    color: #333333;
+    padding: 2rem;
+    min-height: 100vh;
+}
+
+/* Main Container Layout */
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* Header Styles */
+h1 {
+    color: #007BFF;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    position: relative;
+    padding-bottom: 0.75rem;
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #007BFF, #0056b3);
+    border-radius: 2px;
+}
+
+body > p {
+    text-align: center;
+    color: #666;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+/* Dashboard Grid Layout */
+/* `.dashboard-container` now handles grid layout. */
+
+/* Common Card Styles */
+.issue-list,
+.analytics,
+.notifications,
+.user-profile,
+.nav {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.issue-list:hover,
+.analytics:hover,
+.notifications:hover,
+.user-profile:hover,
+.nav:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Section Headers */
+h2 {
+    color: #007BFF;
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e0e0e0;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: #007BFF;
+    border-radius: 1px;
+}
+
+/* Issue List Styles */
+.issue-list ul {
+    list-style: none;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.issue-list li {
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 3px solid #007BFF;
+    transition: all 0.3s ease;
+    word-wrap: break-word;
+}
+
+.issue-list li:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+.issue-list li:empty {
+    display: none;
+}
+
+/* Custom scrollbar */
+.issue-list ul::-webkit-scrollbar {
+    width: 8px;
+}
+
+.issue-list ul::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.issue-list ul::-webkit-scrollbar-thumb {
+    background: #007BFF;
+    border-radius: 4px;
+}
+
+.issue-list ul::-webkit-scrollbar-thumb:hover {
+    background: #0056b3;
+}
+
+/* Analytics Cards */
+.analytics {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+.analytics p {
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.analytics p:hover {
+    transform: scale(1.02);
+    background: #e9ecef;
+}
+
+.analytics p:last-child {
+    margin-bottom: 0;
+}
+
+.analytics p::before {
+    content: '📊';
+    margin-right: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.analytics p:first-of-type::before {
+    content: '📈';
+}
+
+.analytics p:nth-of-type(2)::before {
+    content: '✅';
+    color: #28a745;
+}
+
+.analytics p:nth-of-type(3)::before {
+    content: '⏳';
+    color: #ffc107;
+}
+
+/* Notifications Styles */
+.notifications ul {
+    list-style: none;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.notifications li {
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    background: #fff3e0;
+    border-radius: 8px;
+    border-left: 3px solid #ffc107;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.notifications li:hover {
+    background: #ffe6b3;
+    transform: translateX(5px);
+}
+
+/* Different notification types (if needed) */
+.notifications li[data-type="urgent"] {
+    border-left-color: #dc3545;
+    background: #ffe6e6;
+}
+
+.notifications li[data-type="success"] {
+    border-left-color: #28a745;
+    background: #e6ffe6;
+}
+
+/* User Profile Styles */
+.user-profile {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.user-profile::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 1%, transparent 1%);
+    background-size: 50px 50px;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.user-profile h2 {
+    color: white;
+    border-bottom-color: rgba(255,255,255,0.3);
+}
+
+.user-profile h2::after {
+    background: white;
+}
+
+.user-profile p {
+    margin-bottom: 0.75rem;
+    padding: 0.5rem;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+    font-weight: 500;
+}
+
+.user-profile p strong {
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+/* Navigation Styles */
+.nav {
+    background: #007BFF;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.nav ul {
+    list-style: none;
+}
+
+.nav a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    background: rgba(255,255,255,0.2);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.nav a:hover {
+    background: white;
+    color: #007BFF;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Empty State Styles */
+.issue-list li:only-child,
+.notifications li:only-child {
+    text-align: center;
+    color: #999;
+    background: #f8f9fa;
+    border-left-color: #ccc;
+    font-style: italic;
+}
+
+.issue-list li:only-child:hover,
+.notifications li:only-child:hover {
+    transform: none;
+    background: #f8f9fa;
+}
+
+/* Status Indicators */
+.analytics p span.status {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    .dashboard-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    body > p {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .issue-list,
+    .analytics,
+    .notifications,
+    .user-profile,
+    .nav {
+        padding: 1.25rem;
+    }
+    
+    h2 {
+        font-size: 1.25rem;
+    }
+    
+    .analytics p {
+        font-size: 0.9rem;
+    }
+    
+    .user-profile p {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0.75rem;
+    }
+    
+    .issue-list,
+    .analytics,
+    .notifications,
+    .user-profile,
+    .nav {
+        padding: 1rem;
+    }
+    
+    h1 {
+        font-size: 1.75rem;
+    }
+    
+    .issue-list li,
+    .notifications li {
+        padding: 0.75rem;
+        font-size: 0.85rem;
+    }
+    
+    .nav a {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+        width: 100%;
+    }
+}
+
+/* Tablet Specific */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .dashboard-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+    
+    .nav {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+        padding: 0;
+        display: block;
+    }
+    
+    .issue-list,
+    .analytics,
+    .notifications,
+    .user-profile,
+    .nav {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+        margin-bottom: 1rem;
+    }
+    
+    .nav a {
+        display: none;
+    }
+    
+    .issue-list ul,
+    .notifications ul {
+        max-height: none;
+        overflow: visible;
+    }
+}
+
+/* Loading Animation for Dynamic Content */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.loading {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Stats Cards Enhancement */
+.analytics p {
+    position: relative;
+    overflow: hidden;
+}
+
+.analytics p::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0,123,255,0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.analytics p:hover::after {
+    left: 100%;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .issue-list li:hover,
+    .notifications li:hover {
+        transform: none;
+    }
+}
+
+/* Focus States for Accessibility */
+.nav a:focus-visible,
+.issue-list li:focus-visible {
+    outline: 2px solid #007BFF;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .analytics p,
+    .issue-list li,
+    .notifications li {
+        border: 1px solid currentColor;
+    }
+    
+    .user-profile {
+        background: #000;
+    }
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'report.css' %}">
+</head>
+<body>
+    <div class="container report-container">
+        <h1>Welcome to LocalCare</h1>
+
+    <div class="report-info">
+        <p>Use the form below to report any issues you encounter with our services. We appreciate your feedback and will work to resolve any problems as quickly as possible.</p>
+    </div>
+
+    <div class="report-guidelines">
+        <h2>Reporting Guidelines</h2>
+        <ul>
+            <li>Please provide a clear and concise description of the issue.</li>
+            <li>Include any relevant details such as location, time, and any steps taken to resolve the issue.</li>
+            <li>Attach any supporting documents or images if applicable.</li>
+            <li>Our team will review your report and get back to you within 24-48 hours.</li>
+        </ul>
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <h1>Report a Service Issue</h1>
+
+        {% if error_message %}
+            <div class="error-message"><p>{{ error_message }}</p></div>
+        {% endif %}
+
+        <label for="fullName">Full Name:</label>
+        <input type="text" id="fullName" name="fullName" value="{{ user_profile.name|default:user.get_full_name|default:user.username }}" required>
+
+        <br><br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" value="{{ user_profile.email|default:user.email }}" required>
+        <br><br>
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone" value="{{ request.POST.phone|default_if_none:'' }}">
+        <br><br>
+
+        <label for="service">Select Service:</label>
+        <select id="service" name="service">
+            <option value="Water Leak" {% if request.POST.service == 'Water Leak' %}selected{% endif %}>Water Leak</option>
+            <option value="Electricity" {% if request.POST.service == 'Electricity' %}selected{% endif %}>Electricity</option>
+            <option value="Pothole" {% if request.POST.service == 'Pothole' %}selected{% endif %}>Pothole</option>
+            <option value="Waste Collection" {% if request.POST.service == 'Waste Collection' %}selected{% endif %}>Waste Collection</option>
+        </select>
+        <br><br>
+
+        <label for="location">Location:</label><br>
+        <input type="text" id="location" name="location" value="{{ request.POST.location|default_if_none:'' }}">
+        <br><br>
+
+        <label for="date">Date of Issue:</label><br>
+        <input type="date" id="date" name="date">   
+        <br><br>
+        <label for="time">Time of Issue:</label><br>
+        <input type="time" id="time" name="time">   
+        <br><br>
+        
+        <label for="description">Description:</label><br>
+        <textarea id="description" name="description"></textarea>
+        <br><br>
+
+        <label for="picture">Upload Picture:</label><br>
+        <input type="file" id="picture" name="picture">
+        <br><br>
+
+        <button type="submit">Submit Report</button>
+    </form>
+
+    <p style="margin-top:1rem;">
+        <a href="{% url 'dashboard' %}">Back to Dashboard</a> |
+        <a href="{% url 'profile' %}">My Profile</a> |
+        <a href="{% url 'logout' %}">Logout</a>
+    </p>
+
+    </div> 
+</body>
+</html>

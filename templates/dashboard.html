@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+{% load static %}
+<link rel="stylesheet" href="{% static 'dashboard.css' %}">
+<body>
+    <div class="container dashboard-container">
+    <h1>Dashboard</h1>
+
+   
+    
+
+    <div class = "issue-list">
+        <h2>My Reported Issues</h2>
+        <ul>
+            {% for issue in issues %}
+                <li>
+                    <strong>{{ issue.reference_number }}</strong> - {{ issue.service }} at {{ issue.location }}
+                    <br><small>Status: {{ issue.get_status_display }} | Submitted: {{ issue.created_at|date:"M d, Y H:i" }}</small>
+                    {% if issue.picture %}
+                        <br><small>Has attachment</small>
+                    {% endif %}
+                </li>
+            {% empty %}
+                <li>No issues reported yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="analytics">
+        <h2>Analytics</h2>
+        <p>Total Issues: {{ total_issues }}</p>
+        <p>Resolved Issues: {{ resolved_issues }}</p>
+        <p>Pending Issues: {{ pending_issues }}</p> 
+    </div>
+
+    <div class="notifications">
+        <h2>Notifications</h2>
+        <ul>
+            {% for notification in notifications %}
+                <li class="{% if not notification.is_read %}unread{% endif %}">
+                    {{ notification.message }}
+                    <br><small>{{ notification.created_at|date:"M d, Y H:i" }}</small>
+                </li>
+            {% empty %}
+                <li>No notifications at the moment.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="user-profile">
+        <h2>User Profile</h2>
+        <p>Name: {{ user.name }}</p>
+        <p>Email: {{ user.email }}</p>
+        <p>Role: {{ user.role }}</p>
+    </div>
+
+    <div class="nav">
+        
+        <ul>
+         
+          <a href="{% url 'report' %}"> Submit New Report</a> |
+          <a href="{% url 'profile' %}">My Profile</a> |
+          <a href="{% url 'logout' %}">Logout</a>
+        </ul>   
+    </div>
+
+    </div>
+</body>
+</html>
